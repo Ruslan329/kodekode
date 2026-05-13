@@ -190,16 +190,17 @@
         }
         ?> 
             <form method="post" enctype="multipart/form-data">
-                <input type="hidden"  name="action" value = 'classes/Account/accountData'>
+                <input type="hidden"  name="action" value = 'classes/Account/descr'>
                 <input type="hidden"  name="date" value="<?php echo $result['datetime']; ?>">    
                 <input type="hidden"  name="typeactivit" value="<?php echo $result['typeactivit']; ?>">    
                 <input type="hidden"  name="phone" value="<?php echo $result['phone']; ?>">    
                 <input type="hidden"  name="name" value="<?php echo $result['name']; ?>">    
                 <input type="hidden"  name="surname" value="<?php echo $result['surname']; ?>">    
+                <input type="hidden"  name="fathername" value="<?php echo $result['fathername']; ?>">
                 <input type="hidden"  name="pass" value="<?php echo $result['pass']; ?>">  
                 <input type="hidden"  name="title" value="<?php echo $result['title']; ?>">    
                 <input type="hidden"  name="email" value="<?php echo $result['email']; ?>">  
-                <input type="hidden"  name="descr" value="<?php echo $result['fathername']; ?>"> 
+                 
                 <label for="uname"><b>Описание</b></label>
                 <textarea rows="10" cols="45" name="descr" style="width: 365px"><?php echo $result['descr']; ?></textarea>
                 

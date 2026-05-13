@@ -1,9 +1,8 @@
-<!DOCTYPE html>
-<!--
-To change this license header, choose License Headers in Project Properties.
-To change this template file, choose Tools | Templates
-and open the template in the editor.
--->
+<?php 
+if(!isset($_SESSION['Admin'])){
+    echo '<meta  http-equiv="refresh" content="0;http://sitestart4/loginAdmin" >';
+}
+?>
 <html>
     <head>
         <meta charset="UTF-8">
@@ -31,27 +30,16 @@ and open the template in the editor.
             <div class="container" style="text-align: center;">
            <ul class="nav flex-column">
   <li class="nav-item">
-      <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ДОБАВИТЬ СТРАНИЦУ</a>
+      <a href="/confirmPage" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ПОДТВЕРДИТЬ СТРАНИЦУ</a>
   </li>
   <li class="nav-item">
-  <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ДОБАВИТЬ МЕНЮ</a>
+      <a href="/confirmAcc" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ПОДТВЕРДИТЬ АККАУНТ</a>
   </li>
   <li class="nav-item">
-     <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ИЗМЕНИТЬ/УДАЛИТЬ СТРАНИЦУ</a>
+      <a href="/allAccs" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ВСЕ ПОЛЬЗОВАТЕЛИ</a>
   </li>
   <li class="nav-item">
-     <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ИЗМЕНИТЬ/УДАЛИТЬ МЕНЮ</a>
-  </li>
-  
-  
-    <li class="nav-item">
-      <a href="/account" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">АКАУНТ</a>
-  </li>
-  <li class="nav-item">
-  <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">НАСТРОЙКИ</a>
-  </li>
-  <li class="nav-item">
-     <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ТЕХНИЧЕСКАЯ ПОТДЕРЖКА</a>
+      <a href="/reply" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ОТВЕТЫ ТЕХПОТДЕРЖКИ</a>
   </li>
 <a href="sitestart/account">hr</a>
 </ul>

@@ -33,8 +33,8 @@ and open the template in the editor.
     <label class="form-check-label" for="flexCheckDefault">Сверху</label>
     </div>
     <div class="form-check">
-    <input name="location" class="form-check-input" type="checkbox" value="left" id="locationMenuLeft">
-    <label class="form-check-label" for="flexCheckDefault">Слево</label>
+    <input name="location" class="form-check-input" type="checkbox" value="right" id="locationMenuLeft">
+    <label class="form-check-label" for="flexCheckDefault">Справо</label>
     </div>  
     <button type="submit">Создать</button>
   </div>

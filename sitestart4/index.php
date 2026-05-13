@@ -4,6 +4,7 @@ spl_autoload_extensions('.php');
 spl_autoload_register(); 
 
 require_once 'settings/init.php';
+
 //echo HOSTNAME;
 
 //print_r($_POST);
@@ -16,10 +17,10 @@ $result = $obj->result();
 define("RESULT", $result);
 //print_r(RESULT);
 if(isset($_POST['ajax'])){ echo RESULT; exit; }
-
+echo ':';
 
 //
-//echo $_SESSION['user'];
+echo $_SESSION['user'];
 //echo $_SESSION['pass'];
 //echo $_SESSION['updatepass'];
 //print_r($_POST);
@@ -45,13 +46,23 @@ router\Router::route('/(\w+)/(\d+)', function($categories, $id){
     ///////////////////////   
     ///////////////////////
     ///////////////////////
-     $obj = new \classes\Page();
- $res = $obj->selectOne($id);
- define("RESULT2", $res);
- $res2 = $obj->menu(RESULT2['menu'], RESULT2['category'], RESULT2['author']);
- define("RESULT3", $res2);
- require_once 'template/navbar.php';
+    
+                                               //  
+// $obj2 = new \classes\Menu();
+ $obj3 = new \classes\Page();   
+ $obj4 = new \classes\Settings();
+ 
+ 
+ //$res = $obj2->locationMenu();                                                //1 МУСОР +-
+ $res2 = $obj3->selectOne($id);                                                //2
+ $res3 = $obj3->menu(RESULT2['menu'], RESULT2['category'], RESULT2['author']); //3
+ $res4 = $obj4->style();                                                      //4
+// define("LOCATION", $res);                                                    //1 МУСОР +-
+ define("RESULT2", $res2);                                                    //2
+ define("RESULT3", $res3);                                                    //3
+ define("TEMPLATE", $res4);                                                   //4 СИТИЛЬ САЙТА, КОТОРЫЙ БУДЕТ ОТОБРАЖАТЬСЯ У НЕРЕГ. ПОЛЬЗОВАТЕЛЯ
  require_once 'template/page.php';
+
 // echo RESULT2['menu1']."@".RESULT2['menu2']."@".RESULT2['author'];
 });
 
@@ -113,6 +124,69 @@ router\Router::route('/loginAdmin', function(){
 
 
 
+
+
+router\Router::route('/confirmPage', function(){  
+      $obj = new \classes\Confirm();
+      
+ $res = $obj->confirmPage();
+ define("RESULT2", $res);
+
+    require_once 'template/confirmPage.php';
+});
+router\Router::route('/confirmAcc', function(){  
+      $obj = new \classes\Confirm();
+ $res = $obj->confirmAcc();
+ define("RESULT2", $res);
+    require_once 'template/confirmAcc.php';
+});
+
+
+router\Router::route('/checkPage/admin/(\d+)', function($id){  
+  echo $id;
+    $obj = new \classes\Confirm();
+    $res = $obj->checkPage($id);
+    define("RESULT2", $res);
+    require_once 'template/checkPage.php';
+});
+router\Router::route('/checkAcc/admin/(\d+)', function($id){  
+  echo $id;
+    $obj = new \classes\Confirm();
+    $res = $obj->checkAcc($id);
+    $res2 = $obj->checkConn($id);
+    define("RESULT2", $res);
+    define("RESULT3", $res2);
+    require_once 'template/checkAcc.php';
+});
+
+router\Router::route('/allAccs', function(){  
+
+    $obj = new \classes\Confirm();
+    $res = $obj->selectAll();
+      define("RESULT2", $res);
+ 
+    require_once 'template/allAccs.php';
+});
+router\Router::route('/Acc/admin/(\d+)', function($id){  
+    
+    $obj = new \classes\Confirm();
+    $res = $obj->checkAcc($id);
+    $res2 = $obj->selectPages($id);
+    define("RESULT2", $res);
+    define("RESULT3", $res2);
+    require_once 'template/acc.php';
+});
+
+router\Router::route('/reply', function(){  
+    $obj = new \classes\Reply();
+    $res = $obj->selectThemes();
+    define("RESULT2", $res);
+   
+    require_once 'template/reply.php';
+});
+
+
+
 router\Router::route('/admin', function(){
     require_once 'template/admin.php';
 });
@@ -158,19 +232,13 @@ router\Router::route('/menuadd', function(){
 router\Router::route('/help', function(){
     $obj = new \classes\Help();
     $res = $obj->selectThemes();
-    define("RESULT2", $res);
-//        $val1 = array( 111);
-//        $val2 = array( 111);
-//        $val3 = array( 111);
-//        $val4 = array( 222);
-//        $val5 = array( 222);
-//        $val6 = array( 333);
-//        $arr1 = array( $val1, $val2, $val3, $val4, $val5, $val6);
-//        
-//        $no_duplicates = array_intersect_key( $arr1 , array_unique( array_map('serialize' , $arr1 ) ) );
-     
-        //print_r($no_duplicates);
-    print_r(RESULT2);
+    define("RESULT3", $res);
+
+    echo "<pre>"."123123";
+            echo $res;            
+           echo "</pre>"."123123";
+    print_r(RESULT3);
+    echo "123123";
     require_once 'template/help.php';
 });
 
@@ -191,11 +259,15 @@ router\Router::route('/test1', function(){
     require_once 'template/test1.php';
 });
 
+router\Router::route('/style', function(){
+   
+    require_once 'template/settings.php';
+});
 // router\Router::route('/(\d+)', function($category){
 //     echo $category." site/цифры";
 // });
 //---------------------------
-router\Router::route('/pageup/(\d+)', function($id){  
+router\Router::route('/pageup/'.$_SESSION['user'].'/(\d+)', function($id){  
 //echo $id;
     $obj = new \classes\Page();
     $res = $obj->selectOne($id);

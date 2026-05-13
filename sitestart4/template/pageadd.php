@@ -12,7 +12,7 @@ and open the template in the editor.
       <link rel="stylesheet" href="template/css/style.css">  
       <link rel="stylesheet" href="template/css/pageadd.css">  
     </head>
-    <body><h1><?php ?></h1>
+    <body><h1><?= RESULT; ?></h1>
         <div style=" text-align: center;">
         <div style=" text-align: left; display: inline-block;">
         <h1 style="text-align: center;">Создание страницы</h1>
@@ -42,7 +42,7 @@ and open the template in the editor.
             }
         ?>
     </select><br>
-    <label for="uname"><b>Меню 2</b></label><br>
+<!--    <label for="uname"><b>Меню 2</b></label><br>
     <select name="menu2" class="form-select" aria-label="Default select example">
         <option value="null">Меню не выбрано</option> 
         <?php          
@@ -50,7 +50,7 @@ and open the template in the editor.
                 echo "<option value='".$items['name']."'>".$items['name']."</option>";   
             }
         ?>
-    </select><br> 
+    </select><br> -->
     <label for="uname"><b>Категория</b></label><br>
     <select name="cat" class="form-select" aria-label="Default select example">
         <option value="null">Категория не выбрана</option> 
@@ -62,7 +62,7 @@ and open the template in the editor.
     </select>
     <br>
     <div class="form-check">
-          <input name="main" class="form-check-input" type="checkbox" value="true" id="locationMenuLeft">
+          <input name="main" class="form-check-input" type="checkbox" value="y" id="locationMenuLeft">
           <label class="form-check-label" for="flexCheckDefault">Сделать главной</label>
     </div> 
     <br>

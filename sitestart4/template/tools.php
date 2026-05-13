@@ -30,9 +30,9 @@ and open the template in the editor.
 
             <div class="container" style="text-align: center;">
            <ul class="nav flex-column">
-  <li class="nav-item">
+<!--  <li class="nav-item">
   <a href="/menuadd" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ДОБАВИТЬ МЕНЮ</a>
-  </li>
+  </li>-->
   
   <li class="nav-item">
      <a href="/catadd" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">ДОБАВИТЬ КАТЕГОРИЮ</a>
@@ -51,7 +51,7 @@ and open the template in the editor.
   </li>
   
   <li class="nav-item">
-  <a class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">НАСТРОЙКИ</a>
+  <a href="/style" class="btn btn-primary" style="margin-bottom: 4px; width: 100%; padding: 20px;" role="button">СТИЛЬ САЙТА</a>
   </li>
   
   <li class="nav-item">

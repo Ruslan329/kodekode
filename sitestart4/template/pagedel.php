@@ -32,8 +32,11 @@ foreach(RESULT2 as $key => $items){
             <div class=''>    
                 ".$items['name']."
             </div>
-            
-            <a class='floatLeftDel' href='pageup/".$items['id']."'>Изменить</a>
+            ";
+    if($items['confirmStatus'] == 'nonVerifed'){echo 'Проверка'.'<br>';}
+    else{echo 'Проверено'.'<br>';}
+    echo"
+            <a class='floatLeftDel' href='pageup/".$_SESSION['user']."/".$items['id']."'>Изменить</a>
 
             <div class='floatLeftDel'>     
                 /
@@ -45,6 +48,7 @@ foreach(RESULT2 as $key => $items){
             </form>
     
         </div>";
+    
 } 
 
 
