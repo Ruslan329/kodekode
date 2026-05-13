@@ -18,52 +18,19 @@ and open the template in the editor.
         <h1 style="text-align: center;">Отправка письма в потдержку</h1>
         <div style="" class="widthformaddpage">
         <div style="width: 100%;">
-                <?php
-                //print_r(RESULT2);
-    
-//                foreach(RESULT2 as $key => $items){
-//                    if($items['status'] == "UserUnread" ){
-//                            $_SESSION['UNREAD'] = "TRUE";
-//                        }
-//                }
-//                    echo 111;
-            //      echo 118;
-          //    print_r(RESULT2);
-          //    
-          //    
-//   ПУСТО             echo "<pre>"."RESULT";
-//   ПУСТО             print_r(RESULT);
-//   ПУСТО             echo "</pre>"."RESULT";
-            echo "<pre>"."RESULT3";
-            print_r(RESULT3);
-            echo "</pre>"."RESULT3"."<br>";                
-                
-                
-if( !empty(RESULT3)){
-             
-                
-                
-                   
-                   
-                   
-                
-foreach(RESULT3 as $i => $array1){             
- // если переменная инфо = true, то рядом с темой появляется значек процента. что то новое = true. нового нет = false 
-    // процент работет как маркер "что то новое!"
-    
-    $strict = false; //КОД НЕ МОЙ!!!! Я ЕГО НЕ ПОНИМАЮ!!!!!
+                <?php                                            
+if( !empty(RESULT3)){                
+foreach(RESULT3 as $i => $array1){               
+    $strict = false; //КОД C ФОРУМА
     foreach($array1 as $item) {     
         if(($strict ? $item === "UserUnread" : $item == "UserUnread") || (is_array($item) && in_array_r("UserUnread", $item, $strict))) {                                     
             $info = true;
         }
-    }
-    
-    $array2[] = $array1['theme']   ; //ЭТО ВТОРОЙ МАССИВ ТОЛЬКО С ТЕМАМИ. НУЖЕН ДЛЯ ВЫВОДА ТЕМ БЕЗ ПОВТОРА         
+    }   
+    $array2[] = $array1['theme']   ; //ЭТО ВТОРОЙ МАССИВ С ТОЛЬКО ТЕМАМИ. НУЖЕН ДЛЯ ВЫВОДА ТЕМ БЕЗ ПОВТОРА         
 }
-
                 $array2 = array_unique($array2); //УДАЛЕНИЕ ПОВТОРОВ 
-                foreach($array2 as $key => $items){    
-                    
+                foreach($array2 as $key => $items){                        
                             echo "        
                                 <form action='' method='POST' style=''>
                                     <input type='hidden'  name='action' value = 'classes/Help/selectMessages' required>
