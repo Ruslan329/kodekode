@@ -3,13 +3,9 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/OSPanel/domains/sitestart4/instal/instal.php</file>
-            <file>file:/C:/OSPanel/domains/sitestart4/template/pageup.php</file>
-            <file>file:/C:/OSPanel/domains/sitestart4/classes/Page.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/pagedel.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/loged.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/login.php</file>
-            <file>file:/C:/OSPanel/domains/sitestart4/classes/Login.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/classes/Registration.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/classes/Account.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/help.php</file>
@@ -18,13 +14,23 @@
             <file>file:/C:/OSPanel/domains/sitestart4/classes/Menu.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/pageadd.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/settings/init.php</file>
-            <file>file:/C:/OSPanel/domains/sitestart4/index.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/theme.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/catadd.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/tools.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/page.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/navbar.php</file>
             <file>file:/C:/OSPanel/domains/sitestart4/template/navbarcop.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/index.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/classes/Page.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/checkPage.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/toolsAdmin.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/allAccs.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/classes/Settings.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/acc.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/confirmPage.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/classes/Reply.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/classes/Category.php</file>
+            <file>file:/C:/OSPanel/domains/sitestart4/template/reply.php</file>
         </group>
     </open-files>
 </project-private>

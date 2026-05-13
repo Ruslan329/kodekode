@@ -14,7 +14,7 @@ class Menu extends DB{
   public function add($data){   
     $this->name = $data['name'];
     $this->location = $data['location'];
-    $param = "INSERT INTO Menu (name, location, author, categories, pages) VALUES ('$this->name', '$this->location', '$_SESSION[user]', ' ', ' ')";
+    $param = "INSERT INTO Menu (name, location, author, categories, pages) VALUES ('$this->name $this->location', '$this->location', '$_SESSION[user]', ' ', ' ')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute(); 
@@ -38,6 +38,24 @@ class Menu extends DB{
     }  
   }
   
+//  public function locationMenu(){   
+//    $param = "SELECT id, name, location FROM `Menu` WHERE author='$_SESSION[user]'";  
+//    try{
+//        $sel = $this->db->query($param);
+//        while($resu = $sel->fetch(PDO::FETCH_ASSOC))
+//        {
+//            $this->resu[] = $resu;
+//        }  
+//         
+//
+//        return $this->resu;       
+//     
+//    }
+//    catch(PDOException $e){
+//        echo $e."404";
+//    }  
+//  }
+//  
   
   
 }

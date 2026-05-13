@@ -47,7 +47,7 @@ echo "Ошибка создания базы данных " . $e;
 
 try {
 $conn = new PDO("mysql:host=".HOST.";dbname=".DB."", DBUSERNAME, DBPASSWORD);
-$sql = "CREATE TABLE Users (id INTEGER AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30), name VARCHAR(100), surname VARCHAR(100), fathername VARCHAR(100), phone VARCHAR(100), photo VARCHAR(100), typeactivit VARCHAR(100), title VARCHAR(30), pass VARCHAR(30), datetime VARCHAR(30), email VARCHAR(40), descr VARCHAR(400));";
+$sql = "CREATE TABLE Users (id INTEGER AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30), name VARCHAR(100), surname VARCHAR(100), fathername VARCHAR(100), phone VARCHAR(100), photo VARCHAR(100), typeactivit VARCHAR(100), title VARCHAR(30), pass VARCHAR(30), datetime VARCHAR(30), email VARCHAR(40), descr VARCHAR(400), confirmStatus VARCHAR(255));";
 
 $conn->exec($sql);
 echo "<br />Таблица БД успешно созданна users";
@@ -103,7 +103,7 @@ echo "Database error: " . $e;
 try {
 $conn = new PDO("mysql:host=".HOST.";dbname=".DB."", DBUSERNAME, DBPASSWORD);
 //$sql = "CREATE TABLE pages (id INTEGER AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30), date VARCHAR(30), text VARCHAR(30), title VARCHAR(30) , keywords VARCHAR(30), description VARCHAR(30), author VARCHAR(30));";
-$sql = "CREATE TABLE pages (id INTEGER AUTO_INCREMENT PRIMARY KEY, name VARCHAR(30), date VARCHAR(30), text VARCHAR(30), title VARCHAR(30), keywords VARCHAR(30), description VARCHAR(30), author VARCHAR(30), category VARCHAR(30), menu VARCHAR(30));";
+$sql = "CREATE TABLE pages (id INTEGER AUTO_INCREMENT PRIMARY KEY, name VARCHAR(30), date VARCHAR(30), text VARCHAR(30), title VARCHAR(30), keywords VARCHAR(30), description VARCHAR(30), author VARCHAR(30), category VARCHAR(30), menu1 VARCHAR(30), main VARCHAR(30), style VARCHAR(255), confirmStatus VARCHAR(255));";
 $conn->exec($sql);
 echo "<br />Таблица БД успешно созданна 1212";
 }
@@ -111,6 +111,16 @@ catch (PDOException $e) {
 echo "Database error: " . $e;
 }
 
+try {
+$conn = new PDO("mysql:host=".HOST.";dbname=".DB."", DBUSERNAME, DBPASSWORD);
+//$sql = "CREATE TABLE pages (id INTEGER AUTO_INCREMENT PRIMARY KEY, login VARCHAR(30), date VARCHAR(30), text VARCHAR(30), title VARCHAR(30) , keywords VARCHAR(30), description VARCHAR(30), author VARCHAR(30));";
+$sql = "CREATE TABLE settings (id INTEGER AUTO_INCREMENT PRIMARY KEY, user VARCHAR(50), style VARCHAR(30));";
+$conn->exec($sql);
+echo "<br />Таблица БД успешно созданна 1212";
+}
+catch (PDOException $e) {
+echo "Database error: " . $e;
+}
 
 try {
 $conn = new PDO("mysql:host=".HOST.";dbname=".DB."", DBUSERNAME, DBPASSWORD);

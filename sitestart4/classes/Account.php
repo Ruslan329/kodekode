@@ -30,7 +30,6 @@ class Account extends DB{
     $this->email = $data['email'];   
     $this->descr = $data['descr']; 
     
-    $this->descr();
     
   }   
   //----------------------------------------------------------------------------------------------------------------- 
@@ -47,9 +46,21 @@ class Account extends DB{
     }   
   }
   //----------------------------------------------------------------------------------------------------------------- 
-  public function descr(){  
-
-    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr) VALUES ('$_SESSION[user]','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr')";
+  public function descr($data){  
+  $this->datetime = $data['date'];  
+    $this->typeactivit = $data['typeactivit'];
+    $this->phone = $data['phone'];
+    $this->name = $data['name'];
+    $this->surname = $data['surname'];
+    $this->fathername = $data['fathername'];
+    $this->pass = $data['pass'];
+    $this->login = $data['login'];
+    $this->title = $data['title'];   
+    $this->email = $data['email'];   
+    $this->descr = $data['descr'];
+   echo 111111;
+    echo $this->fathername;
+    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr,confirmStatus) VALUES ('$_SESSION[user]1','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr','nonVerifed')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute(); 
@@ -70,7 +81,7 @@ $this->datetime = $data['date'];
     $this->title = $data['title'];   
     $this->email = $data['email'];   
     $this->descr = $data['descr'];      
-    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr) VALUES ('$_SESSION[user]','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr')";
+    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr,confirmStatus) VALUES ('$_SESSION[user]1','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr','nonVerifed')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute();   
@@ -91,7 +102,7 @@ $this->datetime = $data['date'];
     $this->title = $data['title'];   
     $this->email = $data['email'];   
     $this->descr = $data['descr']; 
-     $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr) VALUES ('$_SESSION[user]','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr')";
+     $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr,confirmStatus) VALUES ('$_SESSION[user]1','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr','nonVerifed')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute(); 
@@ -112,7 +123,7 @@ $this->datetime = $data['date'];
     $this->title = $data['title'];   
     $this->email = $data['email'];   
     $this->descr = $data['descr'];  
-    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr) VALUES ('$_SESSION[user]','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr')";
+    $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr,confirmStatus) VALUES ('$_SESSION[user]1','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email','$this->descr','nonVerifed')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute();  

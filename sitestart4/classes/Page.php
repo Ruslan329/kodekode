@@ -12,7 +12,7 @@ class Page extends DB{
 
   }
   public function menu($menu, $category,  $loginAuthor){
-   $param2 = "SELECT id, title, category FROM `Pages` WHERE author = '$loginAuthor' ";  
+   $param2 = "SELECT id, title, author, category, main FROM `Pages` WHERE author = '$loginAuthor' AND confirmStatus = 'verifed'";  
          try{
         $sel2 = $this->db->query($param2);
         while($resu2 = $sel2->fetch(PDO::FETCH_ASSOC))
@@ -28,7 +28,7 @@ class Page extends DB{
  }  
  
   public function selectPages(){
-    $param = "SELECT id, name, date, text, title, keywords, description, author, category, menu1, menu2 FROM `Pages`";  
+    $param = "SELECT id, name, date, text, title, keywords, description, author, category, menu1, main, confirmStatus FROM `Pages`";  
     try{
         $sel = $this->db->query($param);
         while($resu = $sel->fetch(PDO::FETCH_ASSOC))
@@ -51,14 +51,43 @@ class Page extends DB{
     $this->description = $data['description'];
     $this->cat = $data['cat'];
     $this->menu1 = $data['menu1'];
-    $this->menu2 = $data['menu2'];
-    $param = "INSERT INTO Pages (name, date, text, title, keywords, description, author, category, menu1, menu2) VALUES ('$this->name', '$this->date', '$this->text', '$this->title', '$this->keywords', '$this->description', '$_SESSION[user]', '$this->cat', '$this->menu1', '$this->menu2')";
+    $this->main = $data['main'];
+    
+    //   если новая главная
+    //-----------------------------------------------------------------------------------\\
+    if($this->main == 'y'){         
+            //        удаление у из старой главной
+    $param2 = "UPDATE Pages SET main='n' WHERE author='$_SESSION[user]' AND main='y'";
+    try{    
+        $sel2 = $this->db->query($param2);  
+    }
+    catch(PDOException $e1){echo "Error".$e1;} 
+            // добавление новой
+    $param = "INSERT INTO Pages (name, date, text, title, keywords, description, author, category, menu1, main, style, confirmStatus) VALUES ('$this->name', '$this->date', '$this->text', '$this->title', '$this->keywords', '$this->description', '$_SESSION[user]', '$this->cat', '$this->menu1', '$this->main', 'specialist', 'nonVerifed')";
     try{       
         $ex = $this->db->prepare($param);      
         $ex->execute(); 
         return "Страница успешно создана!";
     }
-    catch(PDOException $e){echo "Error".$e;}               
+    catch(PDOException $e){echo "Error".$e;}         
+    //-----------------------------------------------------------------------------------//
+    
+    
+    
+    //   если обычная
+    //-----------------------------------------------------------------------------------\\
+    }else{
+        
+    $param = "INSERT INTO Pages (name, date, text, title, keywords, description, author, category, menu1, main, confirmStatus) VALUES ('$this->name', '$this->date', '$this->text', '$this->title', '$this->keywords', '$this->description', '$_SESSION[user]', '$this->cat', '$this->menu1', '$this->main', 'specialist', 'nonVerifed' )";
+    try{       
+        $ex = $this->db->prepare($param);      
+        $ex->execute(); 
+        return "Страница успешно создана!";
+    }
+    catch(PDOException $e){echo "Error".$e;} 
+    
+    }  
+    //-----------------------------------------------------------------------------------//
   }  
   
   public function del($data){
@@ -75,11 +104,12 @@ class Page extends DB{
   
   public function selectOne($id){
     $this->id = $id;
-    $param = "SELECT id, name, date, text, title, keywords, description, author, category, menu1, menu2 FROM `Pages` WHERE id='$this->id'";  
+    $param = "SELECT id, name, date, text, title, keywords, description, author, category, menu1, main FROM `Pages` WHERE id='$this->id'";  
     try{    
         $sel = $this->db->query($param);
         $res = $sel->fetch(PDO::FETCH_ASSOC);
         return  $res;
+       
       
     }
     catch(PDOException $e){

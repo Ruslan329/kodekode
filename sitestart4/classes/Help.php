@@ -113,17 +113,17 @@ class Help extends DB{
   
   public function selectMessages($data){
     $this->theme = $data['theme'];
-    $param2 = "UPDATE messages SET status='readed' WHERE theme = '$this->theme' && login = '$_SESSION[user]' ";  
-    try{    
-        $ex = $this->db->prepare($param2);      
-        $ex->execute(); 
-        echo 1111111111;
-    }
-    catch(PDOException $e){
-        echo $e."404";
-    } 
-    
-    $param = "SELECT theme, text, status FROM messages  WHERE theme = '$this->theme' && login = '$_SESSION[user]' ";  
+//    $param2 = "UPDATE messages SET status='readed' WHERE theme = '$this->theme' && login = '$_SESSION[user]' ";  
+//    try{    
+//        $ex = $this->db->prepare($param2);      
+//        $ex->execute(); 
+//        echo 1111111111;
+//    }
+//    catch(PDOException $e){
+//        echo $e."404";
+//    } 
+//    
+    $param = "SELECT theme, text, status FROM messages  WHERE theme = '$this->theme' AND login = '$_SESSION[user]' ";  
     try{    
         $sel = $this->db->query($param);
         while($resu = $sel->fetch(PDO::FETCH_ASSOC))

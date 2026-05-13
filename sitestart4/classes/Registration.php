@@ -64,7 +64,7 @@ class Registration extends DB{
 
     //запрос на создание аккаунта
  //   $param = "INSERT INTO Users (login,timepayment,settings,marker,name,surname,fathername,phone,photo,pasportphoto,inn,ogrn,oge,typeactivit,status,pass,datetime') VALUES ('$this->login','','','$this->marker','$this->name','$this->surname','$this->fathername','$this->phone','','','','','','$this->typeactivit','','$this->pass','$this->datetime')";
- $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email) VALUES ('$this->login','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email')";
+ $param = "INSERT INTO Users (login,name,surname,fathername,phone,photo,typeactivit,title,pass,datetime,email,descr,confirmStatus) VALUES ('$this->login','$this->name','$this->surname','$this->fathername','$this->phone','$this->photo','$this->typeactivit','$this->title','$this->pass','$this->datetime','$this->email',' ','verifed')";
 
  
 //  $param = "INSERT INTO Users (login) VALUES ('$this->login')";
