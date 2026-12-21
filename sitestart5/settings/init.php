@@ -1,0 +1,1 @@
+ <?php define("DBUSERNAME", 'ruslan'); define("DBPASSWORD", 'root1213'); define("HOST", 'localhost'); define("DB", 'test123'); ?>
