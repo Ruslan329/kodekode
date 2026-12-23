@@ -1,0 +1,6 @@
+To: nezabitporol228@gmail.com
+Subject: Восстановление пароля
+X-PHP-Originating-Script: 0:AccountActions.php
+From: sender@example.com
+
+Здравствуйте, ruslan, вы запросили восстановление пароля<form action='http://sitestart4/recoverPass' method='POST'><button>Далее</button><form>
